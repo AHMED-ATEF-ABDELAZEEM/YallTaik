@@ -12,8 +12,8 @@ using YallaTalk.Persistence;
 namespace YallaTalk.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251018075556_CreateAuthTables")]
-    partial class CreateAuthTables
+    [Migration("20251018121116_AddMainTables")]
+    partial class AddMainTables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -236,6 +236,94 @@ namespace YallaTalk.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("YallaTalk.Models.Chat", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Chats");
+                });
+
+            modelBuilder.Entity("YallaTalk.Models.ChatMember", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ChatId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("JoinedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChatId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("ChatId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("ChatMembers");
+                });
+
+            modelBuilder.Entity("YallaTalk.Models.Message", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ChatId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateOnly>("DateSent")
+                        .HasColumnType("date");
+
+                    b.Property<int>("DeliveryStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<TimeOnly>("TimeSent")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChatId");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("ChatId", "DateSent", "TimeSent");
+
+                    b.ToTable("Messages");
+                });
+
             modelBuilder.Entity("YallaTalk.Models.RefreshToken", b =>
                 {
                     b.Property<int>("Id")
@@ -319,6 +407,44 @@ namespace YallaTalk.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("YallaTalk.Models.ChatMember", b =>
+                {
+                    b.HasOne("YallaTalk.Models.Chat", "Chat")
+                        .WithMany("ChatMembers")
+                        .HasForeignKey("ChatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("YallaTalk.Models.ApplicationUser", "User")
+                        .WithMany("ChatMembers")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Chat");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("YallaTalk.Models.Message", b =>
+                {
+                    b.HasOne("YallaTalk.Models.Chat", "Chat")
+                        .WithMany("Messages")
+                        .HasForeignKey("ChatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("YallaTalk.Models.ApplicationUser", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Chat");
+
+                    b.Navigation("Sender");
+                });
+
             modelBuilder.Entity("YallaTalk.Models.RefreshToken", b =>
                 {
                     b.HasOne("YallaTalk.Models.ApplicationUser", "User")
@@ -332,7 +458,16 @@ namespace YallaTalk.Migrations
 
             modelBuilder.Entity("YallaTalk.Models.ApplicationUser", b =>
                 {
+                    b.Navigation("ChatMembers");
+
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("YallaTalk.Models.Chat", b =>
+                {
+                    b.Navigation("ChatMembers");
+
+                    b.Navigation("Messages");
                 });
 #pragma warning restore 612, 618
         }

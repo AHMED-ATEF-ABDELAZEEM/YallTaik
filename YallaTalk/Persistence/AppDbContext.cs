@@ -12,6 +12,10 @@ namespace YallaTalk.Persistence
 
         }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
+
+        public DbSet<ChatMember> ChatMembers { get; set; }
+        public DbSet<Chat> Chats { get; set; }
+        public DbSet<Message> Messages { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

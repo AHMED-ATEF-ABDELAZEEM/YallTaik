@@ -209,4 +209,3 @@ D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\r
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\YallaTalk.pdb
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\YallaTalk.genruntimeconfig.cache
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\ref\YallaTalk.dll
-D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

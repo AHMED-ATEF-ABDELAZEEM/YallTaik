@@ -27,10 +27,10 @@ namespace YallaTalk.SeedingData
             //TODO
             // This Condition To Make Seeding Only Once Rather Than Go To Database And Check If Exist
             // Remove This Condition At Production Or When Start New Project And Want To Start Seeding
-            if (true)
-            {
-                return;
-            }
+            // if (true)
+            // {
+            //     return;
+            // }
 
 
             _logger.LogInformation("🚀 Starting database seeding..."); 

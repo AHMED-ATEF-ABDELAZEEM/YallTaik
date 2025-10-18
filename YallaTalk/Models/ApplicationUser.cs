@@ -10,5 +10,6 @@ namespace YallaTalk.Models
         public string? ImageProfile { get; set; } = string.Empty;
 
         public List<RefreshToken> RefreshTokens { get; set; } = [];
+        public ICollection<ChatMember> ChatMembers { get; set; } = [];
     }
 }

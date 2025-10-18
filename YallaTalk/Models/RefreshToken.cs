@@ -17,4 +17,5 @@ namespace YallaTalk.Models
         public string UserId { get; set; } = string.Empty;
         public virtual ApplicationUser? User { get; set; }
     }
+
 }
