@@ -42,14 +42,6 @@ namespace YallaTalk.Controllers
             return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
         }
 
-        [HttpPost("2fa/complete")]
-        public async Task<IActionResult> CompleteTwoFactorLogin([FromBody] TwoFactorLoginRequest request)
-        {
-            var result = await _authService.CompleteTwoFactorLoginAsync(request.SessionId, request.Code);
-
-            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
-        }
-
         [HttpPost("refresh")]
         public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequest request, CancellationToken cancellationToken)
         {

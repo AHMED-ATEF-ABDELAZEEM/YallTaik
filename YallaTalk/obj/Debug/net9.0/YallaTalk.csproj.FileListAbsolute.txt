@@ -203,10 +203,10 @@ D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\s
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\staticwebassets.build.json.cache
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\staticwebassets.development.json
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\staticwebassets.build.endpoints.json
-D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\YallaTalk.csproj.Up2Date
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\YallaTalk.dll
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\refint\YallaTalk.dll
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\YallaTalk.pdb
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\YallaTalk.genruntimeconfig.cache
 D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\ref\YallaTalk.dll
+D:\Programming\Back End\LearnAPI\Projects\YallaTalk\YallaTalk\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

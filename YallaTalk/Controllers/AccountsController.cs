@@ -20,13 +20,11 @@ namespace YallaTalk.Controllers
         private readonly IAccountService _accountService;
         private readonly IImageProfileService _imageProfileService;
         private readonly IPasswordService _passwordService;
-        private readonly ITwoFactorService _twoFactorService;
-        public AccountsController(IAccountService accountService, IImageProfileService imageProfileService, IPasswordService passwordService, ITwoFactorService twoFactorService)
+        public AccountsController(IAccountService accountService, IImageProfileService imageProfileService, IPasswordService passwordService)
         {
             _accountService = accountService;
             _imageProfileService = imageProfileService;
             _passwordService = passwordService;
-            _twoFactorService = twoFactorService;
         }
 
 
@@ -64,39 +62,10 @@ namespace YallaTalk.Controllers
             return result.IsSuccess ? NoContent() : BadRequest(result.Error);
         }
 
-        [HttpGet("2fa/setup")]
-        public async Task<IActionResult> Get2FaQrCode()
-        {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var result = await _twoFactorService.GenerateQrCodeAsync(userId!);
-
-            return result.IsSuccess ? File(result.Value, "image/png") : BadRequest(result.Error);
-        }
-
-        [HttpPost("2fa/enable")]
-        public async Task<IActionResult> Enable2Fa([FromBody] EnableTwoFactorRequest request)
-        {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await _twoFactorService.EnableTwoFactorAsync(userId, request.Code);
-
-            return result.IsSuccess ? Ok("2FA enabled successfully") : BadRequest(result.Error);
-        }
-
-        [HttpPost("2fa/disable")]
-        public async Task<IActionResult> Disable2Fa([FromBody] DisableTwoFactorRequest request)
-        {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            var result = await _twoFactorService.DisableTwoFactorAsync(userId, request.Code);
-
-            return result.IsSuccess ? Ok("2FA disabled successfully") : BadRequest(result.Error);
-        }
-
         [HttpPost("profile-image")]
         public async Task<IActionResult> UploadProfileImage([FromForm] IFormFile Image, CancellationToken cancellationToken = default)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
             var result = await _imageProfileService.UploadProfileImageAsync(userId, Image, cancellationToken);
 
@@ -106,7 +75,7 @@ namespace YallaTalk.Controllers
         [HttpDelete("profile-image")]
         public async Task<IActionResult> DeleteProfileImage(CancellationToken cancellationToken = default)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
             var result = await _imageProfileService.RemoveProfileImageAsync(userId, cancellationToken);
 

@@ -21,7 +21,6 @@ using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 using YallaTalk.Authentication;
-using YallaTalk.Cache;
 using YallaTalk.Consts;
 using YallaTalk.CustomErrors;
 using YallaTalk.EmailSettings;
@@ -77,13 +76,11 @@ namespace YallaTalk
             builder.Services.AddScoped<IAccountService, AccountService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IPasswordService, PasswordService>();
-            builder.Services.AddScoped<ITwoFactorService, TwoFactorService>();
             builder.Services.AddScoped<IRegistrationService, RegistrationService>();
 
 
             builder.Services.AddScoped<IImageProfileService, ImageProfileService>();
 
-            builder.Services.AddScoped<ITemporarySessionStore, MemoryTemporarySessionStore>();
             builder.Services.AddScoped<IRefreshTokenHelper, RefreshTokenHelper>();
             builder.Services.AddScoped<IAuthServiceHelper, AuthServiceHelper>();
             builder.Services.AddScoped<IUserCreationHelper, UserCreationHelper>();

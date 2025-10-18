@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using YallaTalk.Authentication;
-using YallaTalk.Cache;
 using YallaTalk.Contracts.Auth.Responses;
 using YallaTalk.CustomErrors;
 using YallaTalk.CustomResult;
