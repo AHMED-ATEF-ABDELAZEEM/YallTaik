@@ -3,7 +3,7 @@
     public static class ImageProfileSettings
     {
 
-        public const string StoredFolderName = "ImageProfile";
+        public const string StoredPath = "ImageProfile";
 
         public const int MaxFileSizeInMB = 1;
         public const int MaxFileSizeInBytes = MaxFileSizeInMB * 1024 * 1024;
