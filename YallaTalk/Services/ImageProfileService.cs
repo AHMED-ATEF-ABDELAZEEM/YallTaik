@@ -23,7 +23,7 @@ namespace YallaTalk.Services
         {
             _context = context;
             _webHostEnvironment = webHostEnvironment;
-            _imagesPath = $"{_webHostEnvironment.WebRootPath}/{ImageProfileSettings.StoredFolderName}";
+            _imagesPath = $"{_webHostEnvironment.WebRootPath}/{ImageProfileSettings.StoredPath}";
 
             if (!Directory.Exists(_imagesPath))
             {
@@ -105,7 +105,7 @@ namespace YallaTalk.Services
             user.ImageProfile = uniqueFileName;
             await _context.SaveChangesAsync(cancellationToken);
 
-            var imageUrl = $"/{ImageProfileSettings.StoredFolderName}/{uniqueFileName}";
+            var imageUrl = $"/{ImageProfileSettings.StoredPath}/{uniqueFileName}";
 
             _logger.LogInformation("Profile image uploaded successfully for user ID: {UserId}", userId);
 
