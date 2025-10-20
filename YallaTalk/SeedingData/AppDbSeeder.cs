@@ -53,7 +53,7 @@ namespace YallaTalk.SeedingData
             {
                 _logger.LogInformation("👤 Creating default admin user: {Email}", adminSection.Email);
 
-                adminUser = new ApplicationUser
+                adminUser = new ApplicationUser 
                 {
                     UserName = adminSection.Email,
                     Email = adminSection.Email,

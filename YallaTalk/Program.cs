@@ -40,6 +40,17 @@ namespace YallaTalk
 
             // Add services to the container.
 
+            // Add CORS
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                          .AllowAnyMethod()
+                          .AllowAnyHeader();
+                });
+            });
+
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -79,7 +90,6 @@ namespace YallaTalk
             builder.Services.AddScoped<IRegistrationService, RegistrationService>();
             builder.Services.AddScoped<IChatService, ChatService>();
             builder.Services.AddScoped<IMessageService, MessageService>();
-
 
             builder.Services.AddScoped<IImageProfileService, ImageProfileService>();
 
@@ -210,6 +220,9 @@ namespace YallaTalk
 
 
             app.UseSerilogRequestLogging();
+
+            // Enable CORS
+            app.UseCors("AllowAll");
 
             app.UseHttpsRedirection();
 

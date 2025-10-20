@@ -6,6 +6,15 @@ using YallaTalk.Enums;
 
 namespace YallaTalk.Contracts.Chat.Responses
 {
+    public class ChatListUserResponse
+    {
+        public string Id { get; set; } = string.Empty;
+        public string FullName { get; set; } = string.Empty;
+        public string? ImageProfileUrl { get; set; }
+        public string LastMessage { get; set; } = string.Empty;
+        public int UnreadCount { get; set; }
+    }
+
     public class UserResponse
     {
         public string Id { get; set; } = string.Empty;

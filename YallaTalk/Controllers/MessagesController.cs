@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YallaTalk.Contracts.Message.Requests;
 using YallaTalk.Services;
@@ -11,6 +12,7 @@ namespace YallaTalk.Controllers
 {
     [ApiController]
     [Route("[controller]")]
+    [Authorize]
     public class MessagesController : ControllerBase
     {
         private readonly IMessageService _messageService;

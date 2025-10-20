@@ -7,7 +7,7 @@ namespace YallaTalk.Models
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
 
-        public string? ImageProfile { get; set; } = string.Empty;
+        public string? ImageProfile { get; set; } 
 
         public string FullName => $"{FirstName} {LastName}";
 

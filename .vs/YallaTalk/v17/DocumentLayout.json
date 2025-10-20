@@ -3,11 +3,11 @@
   "WorkspaceRootPath": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|d:\\programming\\back end\\learnapi\\projects\\yallatalk\\yallatalk\\helpers\\authservicehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|solutionrelative:yallatalk\\helpers\\authservicehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\dell\\AppData\\Roaming\\Microsoft\\UserSecrets\\b07e8063-e990-44a9-90c4-5e41d2d74f7d\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\dell\\AppData\\Roaming\\Microsoft\\UserSecrets\\b07e8063-e990-44a9-90c4-5e41d2d74f7d\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|d:\\programming\\back end\\learnapi\\projects\\yallatalk\\yallatalk\\helpers\\authservicehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|solutionrelative:yallatalk\\helpers\\authservicehelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -17,11 +17,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "AuthServiceHelper.cs",
               "DocumentMoniker": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Helpers\\AuthServiceHelper.cs",
               "RelativeDocumentMoniker": "YallaTalk\\Helpers\\AuthServiceHelper.cs",
@@ -29,16 +29,15 @@
               "RelativeToolTip": "YallaTalk\\Helpers\\AuthServiceHelper.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-18T08:41:42.862Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-18T08:41:42.862Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "secrets.json",
               "DocumentMoniker": "C:\\Users\\dell\\AppData\\Roaming\\Microsoft\\UserSecrets\\b07e8063-e990-44a9-90c4-5e41d2d74f7d\\secrets.json",
               "ToolTip": "C:\\Users\\dell\\AppData\\Roaming\\Microsoft\\UserSecrets\\b07e8063-e990-44a9-90c4-5e41d2d74f7d\\secrets.json",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAgAAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2025-10-18T08:41:05.82Z",
               "EditorCaption": ""

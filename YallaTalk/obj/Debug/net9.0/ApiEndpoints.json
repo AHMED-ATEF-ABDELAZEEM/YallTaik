@@ -160,6 +160,42 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "YallaTalk.Controllers.ChatsController",
+    "Method": "GetChatContent",
+    "RelativePath": "Chats/{receiverId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "receiverId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "YallaTalk.Controllers.ChatsController",
+    "Method": "GetUserChats",
+    "RelativePath": "Chats/users",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "YallaTalk.Controllers.ChatsController",
+    "Method": "DiscoverNewUsers",
+    "RelativePath": "Chats/users/discover",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "YallaTalk.Controllers.AccountsController",
     "Method": "GetUserProfile",
     "RelativePath": "me",
@@ -263,6 +299,22 @@
       {
         "Name": "request",
         "Type": "YallaTalk.Contracts.Account.Requests.SetPasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "YallaTalk.Controllers.MessagesController",
+    "Method": "SendMessage",
+    "RelativePath": "Messages",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "YallaTalk.Contracts.Message.Requests.SendMessageRequest",
         "IsRequired": true
       }
     ],
