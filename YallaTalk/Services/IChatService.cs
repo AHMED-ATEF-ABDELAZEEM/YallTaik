@@ -51,6 +51,8 @@ public class ChatService : IChatService
 
         if (chatId is not null)
         {
+            await MarkMessagesAsReadAsync(chatId, senderId, receiverId, cancellationToken);
+            
             chatContent.Messages = await GetMessagesAsync(chatId, senderId, cancellationToken);
         }
 
@@ -194,6 +196,35 @@ public class ChatService : IChatService
         _logger.LogInformation("User information retrieved successfully for user ID: {UserId} ", userId);
 
         return user;
+    }
+
+    private async Task MarkMessagesAsReadAsync(string chatId, string currentUserId, string senderId, CancellationToken cancellationToken = default)
+    {
+        _logger.LogInformation("Marking messages as read in chat ID: {ChatId} from sender ID: {SenderId}", chatId, senderId);
+
+        // Get all unread messages from the sender (not sent by current user)
+        var unreadMessages = await _context.Messages
+            .Where(m => m.ChatId == chatId 
+                     && m.SenderId == senderId 
+                     && m.DeliveryStatus != MessageDeliveryStatus.Read)
+            .ToListAsync(cancellationToken);
+
+        if (unreadMessages.Any())
+        {
+            // Mark all as read
+            foreach (var message in unreadMessages)
+            {
+                message.DeliveryStatus = MessageDeliveryStatus.Read;
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+            
+            _logger.LogInformation("Marked {Count} messages as read in chat ID: {ChatId}", unreadMessages.Count, chatId);
+        }
+        else
+        {
+            _logger.LogInformation("No unread messages to mark as read in chat ID: {ChatId}", chatId);
+        }
     }
 
 
