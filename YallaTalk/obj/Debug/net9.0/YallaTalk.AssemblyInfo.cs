@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("YallaTalk")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1085c2f6304edaec9a6affcdba99c5d78bf9bb4d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+784ca08d26545aa91848a5fc93fb394271382263")]
 [assembly: System.Reflection.AssemblyProductAttribute("YallaTalk")]
 [assembly: System.Reflection.AssemblyTitleAttribute("YallaTalk")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

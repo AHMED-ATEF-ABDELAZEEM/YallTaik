@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Connections.Abstractions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
@@ -25,6 +26,7 @@ using YallaTalk.Consts;
 using YallaTalk.CustomErrors;
 using YallaTalk.EmailSettings;
 using YallaTalk.Helpers;
+using YallaTalk.Hubs;
 using YallaTalk.Models;
 using YallaTalk.Persistence;
 using YallaTalk.SeedingData;
@@ -45,9 +47,10 @@ namespace YallaTalk
             {
                 options.AddPolicy("AllowAll", policy =>
                 {
-                    policy.AllowAnyOrigin()
+                    policy.SetIsOriginAllowed(_ => true) // Allow any origin
                           .AllowAnyMethod()
-                          .AllowAnyHeader();
+                          .AllowAnyHeader()
+                          .AllowCredentials(); // Required for SignalR
                 });
             });
 
@@ -97,6 +100,10 @@ namespace YallaTalk
             builder.Services.AddScoped<IAuthServiceHelper, AuthServiceHelper>();
             builder.Services.AddScoped<IUserCreationHelper, UserCreationHelper>();
             builder.Services.AddScoped<IEmailHelper, EmailHelper>();
+
+            // Add SignalR
+            builder.Services.AddSignalR();
+            builder.Services.AddSingleton<IUserIdProvider, NameUserIdProvider>();
 
             builder.Services.AddTransient<AppDbSeeder>();
 
@@ -251,6 +258,9 @@ namespace YallaTalk
             app.UseAuthorization();
 
             app.MapControllers();
+            
+            // Map SignalR Hub
+            app.MapHub<ChatHub>("/chatHub");
 
             app.UseExceptionHandler();
 
