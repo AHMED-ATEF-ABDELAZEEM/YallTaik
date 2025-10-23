@@ -51,7 +51,7 @@ public class ChatService : IChatService
 
         if (chatId is not null)
         {
-            await MarkMessagesAsReadAsync(chatId, senderId, receiverId, cancellationToken);
+            await MarkMessagesAsReadAsync(chatId,receiverId, cancellationToken);
             
             chatContent.Messages = await GetMessagesAsync(chatId, senderId, cancellationToken);
         }
@@ -198,28 +198,22 @@ public class ChatService : IChatService
         return user;
     }
 
-    private async Task MarkMessagesAsReadAsync(string chatId, string currentUserId, string senderId, CancellationToken cancellationToken = default)
+    private async Task MarkMessagesAsReadAsync(string chatId, string messageSenderId, CancellationToken cancellationToken = default)
     {
-        _logger.LogInformation("Marking messages as read in chat ID: {ChatId} from sender ID: {SenderId}", chatId, senderId);
+        _logger.LogInformation(" Starting marking messages as read in chat ID: {ChatId} from sender ID: {SenderId}", chatId, messageSenderId);
 
         // Get all unread messages from the sender (not sent by current user)
-        var unreadMessages = await _context.Messages
-            .Where(m => m.ChatId == chatId 
-                     && m.SenderId == senderId 
+        int unreadMessages = await _context.Messages
+            .Where(m => m.ChatId == chatId
+                     && m.SenderId == messageSenderId
                      && m.DeliveryStatus != MessageDeliveryStatus.Read)
-            .ToListAsync(cancellationToken);
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(m => m.DeliveryStatus, MessageDeliveryStatus.Read),
+                cancellationToken);
 
-        if (unreadMessages.Any())
+        if (unreadMessages > 0)
         {
-            // Mark all as read
-            foreach (var message in unreadMessages)
-            {
-                message.DeliveryStatus = MessageDeliveryStatus.Read;
-            }
-
-            await _context.SaveChangesAsync(cancellationToken);
-            
-            _logger.LogInformation("Marked {Count} messages as read in chat ID: {ChatId}", unreadMessages.Count, chatId);
+            _logger.LogInformation("Marked {Count} messages as read in chat ID: {ChatId}", unreadMessages, chatId);
         }
         else
         {
