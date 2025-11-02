@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
+using YallaTalk.Contracts.Chat.Responses;
 using YallaTalk.Contracts.Message.Requests;
 using YallaTalk.CustomErrors;
 using YallaTalk.CustomResult;
@@ -49,19 +50,18 @@ namespace YallaTalk.Services
                 return Result.Failure(ChatError.InvalidReceiver);
             }
 
-            var chatId = await _context.Chats
+            var chat = await _context.Chats
                 .Where(c => c.ChatMembers.Any(cm => cm.UserId == senderId)
                     && c.ChatMembers.Any(cm => cm.UserId == request.ReceiverId))
-                .Select(c => c.Id)
                 .FirstOrDefaultAsync();
 
-            if (chatId == null)
+            if (chat == null)
             {
                 await GenerateNewChatAsync(senderId, request.ReceiverId, newMessage);
             }
             else
             {
-                await AddMessageToChatAsync(chatId, newMessage);
+                await AddMessageToChatAsync(chat, newMessage);
             }
 
             await NotifyUserAsync(request.ReceiverId, newMessage);
@@ -87,18 +87,34 @@ namespace YallaTalk.Services
             await _context.Chats.AddAsync(newChat);
             await _context.SaveChangesAsync();
 
+            newChat.LastMessageId = message.Id;
+            await _context.Chats
+                .Where(c => c.Id == newChat.Id)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(c => c.LastMessageId, message.Id)
+                    .SetProperty(c => c.LastMessageSentAt, message.SentAt)
+                );
+
             _logger.LogInformation("New chat created successfully between user ID: {SenderId} and user ID: {ReceiverId}", senderId, receiverId);
         }
 
-        private async Task AddMessageToChatAsync(string chatId, Message message)
+        private async Task AddMessageToChatAsync(Chat chat, Message message)
         {
-            _logger.LogInformation("Adding message to existing chat ID: {ChatId}", chatId);
+            _logger.LogInformation("Adding message to existing chat ID: {ChatId}", chat.Id);
 
-            message.ChatId = chatId;
+            message.ChatId = chat.Id;
             await _context.Messages.AddAsync(message);
             await _context.SaveChangesAsync();
 
-            _logger.LogInformation("Message added successfully to chat ID: {ChatId}", chatId);
+            chat.LastMessageId = message.Id;
+            await _context.Chats
+                .Where(c => c.Id == chat.Id)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(c => c.LastMessageId, message.Id)
+                    .SetProperty(c => c.LastMessageSentAt, message.SentAt)
+                );
+
+             _logger.LogInformation("Message added successfully to chat ID: {ChatId}", chat.Id);
         }
 
 
@@ -106,17 +122,17 @@ namespace YallaTalk.Services
         {
             _logger.LogInformation("Notifying user ID: {ReceiverId} about new message ID: {MessageId}", receiverId, message.Id);
 
-            var MessageResponse = new
+            var messageResponse = new MessageResponse
             {
-                MessageId = message.Id,
+                Id = message.Id,
                 SenderId = message.SenderId,
                 Content = message.Content,
-                TimeSent = message.TimeSent,
+                SentAt = message.SentAt,
                 Status = message.DeliveryStatus,
                 IsMine = false
             };
 
-            await _chatHubContext.Clients.User(receiverId).SendAsync("ReceiveNewMessage", MessageResponse);
+            await _chatHubContext.Clients.User(receiverId).SendAsync("ReceiveNewMessage", messageResponse);
 
             _logger.LogInformation("User ID: {ReceiverId} notified successfully about new message ID: {MessageId}", receiverId, message.Id);
         }

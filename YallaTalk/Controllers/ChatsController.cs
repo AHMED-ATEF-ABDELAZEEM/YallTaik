@@ -21,10 +21,10 @@ namespace YallaTalk.Controllers
         }
 
         [HttpGet("users")]
-        public async Task<IActionResult> GetUserChats(CancellationToken cancellationToken)
+        public async Task<IActionResult> GetUserChats([FromQuery] string? LastChatId, [FromQuery] int pageSize, CancellationToken cancellationToken)
         {
             var currentUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value!;
-            var chats = await _chatService.GetUserChatsAsync(currentUserId, cancellationToken);
+            var chats = await _chatService.GetUserChatsAsync(currentUserId, LastChatId, pageSize, cancellationToken);
             return Ok(chats);
         }
 

@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|d:\\programming\\back end\\learnapi\\projects\\yallatalk\\yallatalk\\contracts\\chat\\responses\\userresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|solutionrelative:yallatalk\\contracts\\chat\\responses\\userresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|d:\\programming\\back end\\learnapi\\projects\\yallatalk\\yallatalk\\services\\ichatservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|solutionrelative:yallatalk\\services\\ichatservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|d:\\programming\\back end\\learnapi\\projects\\yallatalk\\yallatalk\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|solutionrelative:yallatalk\\models\\chat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|d:\\programming\\back end\\learnapi\\projects\\yallatalk\\yallatalk\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|solutionrelative:yallatalk\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|d:\\programming\\back end\\learnapi\\projects\\yallatalk\\yallatalk\\models\\chatmember.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45863A29-A420-41C2-9287-503E82BD49E8}|YallaTalk\\YallaTalk.csproj|solutionrelative:yallatalk\\models\\chatmember.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\dell\\AppData\\Roaming\\Microsoft\\UserSecrets\\b07e8063-e990-44a9-90c4-5e41d2d74f7d\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
@@ -26,19 +42,71 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "UserResponse.cs",
+              "DocumentMoniker": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Contracts\\Chat\\Responses\\UserResponse.cs",
+              "RelativeDocumentMoniker": "YallaTalk\\Contracts\\Chat\\Responses\\UserResponse.cs",
+              "ToolTip": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Contracts\\Chat\\Responses\\UserResponse.cs",
+              "RelativeToolTip": "YallaTalk\\Contracts\\Chat\\Responses\\UserResponse.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwBQAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T15:18:05.142Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Chat.cs",
+              "DocumentMoniker": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Models\\Chat.cs",
+              "RelativeDocumentMoniker": "YallaTalk\\Models\\Chat.cs",
+              "ToolTip": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Models\\Chat.cs",
+              "RelativeToolTip": "YallaTalk\\Models\\Chat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T15:21:14.327Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ChatMember.cs",
+              "DocumentMoniker": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Models\\ChatMember.cs",
+              "RelativeDocumentMoniker": "YallaTalk\\Models\\ChatMember.cs",
+              "ToolTip": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Models\\ChatMember.cs",
+              "RelativeToolTip": "YallaTalk\\Models\\ChatMember.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T14:51:56.937Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Message.cs",
+              "DocumentMoniker": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Models\\Message.cs",
+              "RelativeDocumentMoniker": "YallaTalk\\Models\\Message.cs",
+              "ToolTip": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Models\\Message.cs",
+              "RelativeToolTip": "YallaTalk\\Models\\Message.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T14:51:50.277Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "IChatService.cs",
               "DocumentMoniker": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Services\\IChatService.cs",
               "RelativeDocumentMoniker": "YallaTalk\\Services\\IChatService.cs",
-              "ToolTip": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Services\\IChatService.cs*",
-              "RelativeToolTip": "YallaTalk\\Services\\IChatService.cs*",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAswBoAAAAZAAAAAAAAAA==",
+              "ToolTip": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Services\\IChatService.cs",
+              "RelativeToolTip": "YallaTalk\\Services\\IChatService.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAuwD8AAACDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-23T16:16:16.78Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "AuthServiceHelper.cs",
               "DocumentMoniker": "D:\\Programming\\Back End\\LearnAPI\\Projects\\YallaTalk\\YallaTalk\\Helpers\\AuthServiceHelper.cs",
               "RelativeDocumentMoniker": "YallaTalk\\Helpers\\AuthServiceHelper.cs",
@@ -50,14 +118,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "secrets.json",
               "DocumentMoniker": "C:\\Users\\dell\\AppData\\Roaming\\Microsoft\\UserSecrets\\b07e8063-e990-44a9-90c4-5e41d2d74f7d\\secrets.json",
               "ToolTip": "C:\\Users\\dell\\AppData\\Roaming\\Microsoft\\UserSecrets\\b07e8063-e990-44a9-90c4-5e41d2d74f7d\\secrets.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-10-18T08:41:05.82Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-18T08:41:05.82Z"
             }
           ]
         }

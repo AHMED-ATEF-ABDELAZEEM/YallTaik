@@ -14,6 +14,9 @@ public class ChatMemberConfiguration : IEntityTypeConfiguration<ChatMember>
 
         builder.HasIndex(cm => cm.UserId);
         
+        // Index to quickly lookup members by LastReadMessageId when opening a chat
+        builder.HasIndex(cm => cm.LastReadMessageId);
+        
         builder.HasIndex(cm => new { cm.ChatId, cm.UserId })
                 .IsUnique();
 

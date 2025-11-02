@@ -10,8 +10,7 @@ namespace YallaTalk.Models
         public string SenderId { get; set; } = string.Empty;
         public string Content { get; set; } = string.Empty;
 
-        public DateOnly DateSent { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
-        public TimeOnly TimeSent { get; set; } = TimeOnly.FromDateTime(DateTime.UtcNow);
+        public DateTime SentAt { get; set; } = DateTime.UtcNow;
 
         public MessageDeliveryStatus DeliveryStatus { get; set; } = MessageDeliveryStatus.Sent;
 

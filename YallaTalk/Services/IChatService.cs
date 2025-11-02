@@ -11,7 +11,7 @@ using YallaTalk.Persistence;
 public interface IChatService
 {
     Task<ChatContentResponse> GetChatContentAsync(string senderId, string receiverId, CancellationToken cancellationToken = default);
-    Task<IEnumerable<ChatListUserResponse>> GetUserChatsAsync(string currentUserId, CancellationToken cancellationToken = default);
+    Task<IEnumerable<ChatListUserResponse>> GetUserChatsAsync(string currentUserId, string? LastChatId, int pageSize = 15, CancellationToken cancellationToken = default);
     Task<IEnumerable<UserResponse>> DiscoverNewUsersAsync(string currentUserId, CancellationToken cancellationToken = default);
 }
 
@@ -61,66 +61,31 @@ public class ChatService : IChatService
     }
 
 
-    public async Task<IEnumerable<ChatListUserResponse>> GetUserChatsAsync(string currentUserId, CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<ChatListUserResponse>> GetUserChatsAsync(string currentUserId,string? LastChatId,int pageSize = 20, CancellationToken cancellationToken = default)
     {
         _logger.LogInformation("Retrieving user chats for user ID: {UserId}", currentUserId);
 
-        var usersWithChats = await _context.ChatMembers
-            .Where(cm => cm.UserId == currentUserId)
-            .Join(_context.ChatMembers,
-                cm1 => cm1.ChatId,
-                cm2 => cm2.ChatId,
-                (cm1, cm2) => new { CurrentUserMember = cm1, OtherUserMember = cm2 })
-            .Where(x => x.OtherUserMember.UserId != currentUserId)
-            .Join(_context.Users,
-                x => x.OtherUserMember.UserId,
-                user => user.Id,
-                (x, user) => new { x.CurrentUserMember.ChatId, User = user })
-            .GroupBy(x => new { x.User.Id, x.User.FirstName, x.User.LastName, x.User.ImageProfile, x.ChatId })
-            .Select(g => new
-            {
-                UserId = g.Key.Id,
-                FirstName = g.Key.FirstName,
-                LastName = g.Key.LastName,
-                ImageProfile = g.Key.ImageProfile,
-                ChatId = g.Key.ChatId,
-                LastMessage = _context.Messages
-                    .Where(m => m.ChatId == g.Key.ChatId)
-                    .OrderByDescending(m => m.DateSent)
-                    .ThenByDescending(m => m.TimeSent)
-                    .Select(m => new { m.Content, m.DateSent, m.TimeSent })
-                    .First(),
-                UnreadCount = _context.Messages
-                    .Count(m => m.ChatId == g.Key.ChatId
-                             && m.SenderId == g.Key.Id
-                             && m.DeliveryStatus != MessageDeliveryStatus.Read)
-            })
-            .AsNoTracking()
-            .ToListAsync(cancellationToken);
+        var pageSizeCount = pageSize <= 0 || pageSize > 20 ? 20 : pageSize;
 
-        var result = usersWithChats
-            .Select(x => new
-            {
-                Response = new ChatListUserResponse
-                {
-                    Id = x.UserId,
-                    FullName = $"{x.FirstName} {x.LastName}",
-                    ImageProfileUrl = string.IsNullOrEmpty(x.ImageProfile)
-                        ? null
-                        : $"{ImageProfileSettings.StoredPath}/{x.ImageProfile}",
-                    LastMessage = x.LastMessage.Content,
-                    UnreadCount = x.UnreadCount
-                },
-                LastMessageTime = x.LastMessage.DateSent.ToDateTime(x.LastMessage.TimeSent)
-            })
-            .OrderByDescending(x => x.LastMessageTime)
-            .ThenBy(x => x.Response.FullName)
-            .Select(x => x.Response)
-            .ToList();
 
-        _logger.LogInformation("Retrieved {ChatCount} chats for user ID: {UserId}", result.Count, currentUserId);
+        var chatQuery = await BuildPagedChatQueryAsync(currentUserId,LastChatId, pageSizeCount, cancellationToken);
+
+
+        var chatsId = await chatQuery.Select(c => c.Id).ToListAsync(cancellationToken);
+
+
+        var unReadMessageDto = await GetUnreadMessagesAsync(currentUserId, chatsId, cancellationToken);
+
+
+        var chatsDto = await GetChatsDtoAsync(chatQuery,currentUserId,cancellationToken);
+
+
+        var result = BuildChatListResponse(chatsDto, unReadMessageDto);
+
+        _logger.LogInformation("User chats retrieved successfully for user ID: {UserId}", currentUserId);
 
         return result;
+
     }
 
     public async Task<IEnumerable<UserResponse>> DiscoverNewUsersAsync(string currentUserId, CancellationToken cancellationToken = default)
@@ -153,7 +118,84 @@ public class ChatService : IChatService
 
         return usersWithoutChat;
     }
+    private static IEnumerable<ChatListUserResponse> BuildChatListResponse(IEnumerable<ChatDto> chatsDto, IEnumerable<UnReadMessageDto> unreadMessages)
+    {
+        return chatsDto.Select(c => new ChatListUserResponse
+        {
+            Id = c.OtherUserId,
+            FullName = c.OtherUserFullName,
+            ImageProfileUrl = c.OtherUserImageProfile is null ? null : $"{ImageProfileSettings.StoredPath}/{c.OtherUserImageProfile}",
+            LastMessage = c.LastMessageContent ?? string.Empty,
+            UnreadCount = unreadMessages.FirstOrDefault(u => u.ChatId == c.chatId && u.SenderId == c.OtherUserId)?.UnreadCount ?? 0
+        });
+    }
+    private async Task<List<UnReadMessageDto>> GetUnreadMessagesAsync(string userId, List<string> chatIds, CancellationToken cancellationToken)
+    {
+        return await _context.Messages
+            .Where(m => chatIds.Contains(m.ChatId)
+                && m.DeliveryStatus != MessageDeliveryStatus.Read
+                && m.SenderId != userId
+                && m.Chat!.ChatMembers.Any(cm =>
+                    cm.UserId == userId &&
+                    (cm.LastReadMessageId == null || m.Id > cm.LastReadMessageId)))
+            .GroupBy(m => new { m.ChatId, m.SenderId })
+            .Select(g => new UnReadMessageDto
+            {
+                ChatId = g.Key.ChatId,
+                SenderId = g.Key.SenderId,
+                UnreadCount = g.Count()
+            })
+            .ToListAsync(cancellationToken);
+    }
+    private async Task<List<ChatDto>> GetChatsDtoAsync(IQueryable<Chat> chatQuery, string currentUserId, CancellationToken cancellationToken)
+    {
+        return await chatQuery
+            .SelectMany(c => c.ChatMembers!
+                .Where(cm => cm.UserId != currentUserId)
+                .Select(cm => new ChatDto
+                {
+                    chatId = c.Id,
+                    LastMessageContent = c.LastMessage.Content,
+                    OtherUserId = cm.User.Id,
+                    OtherUserFullName = cm.User.FirstName + " " + cm.User.LastName,
+                    OtherUserImageProfile = cm.User.ImageProfile,
+                }))
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+    }
+    private async Task<IQueryable<Chat>> BuildPagedChatQueryAsync(
+    string currentUserId,
+    string? lastChatId,
+    int pageSize,
+    CancellationToken cancellationToken)
+    {
+        var query = _context.ChatMembers
+            .Where(cm => cm.UserId == currentUserId)
+            .OrderByDescending(cm => cm.Chat!.LastMessageSentAt)
+            .Select(cm => cm.Chat!)
+            .AsQueryable();
 
+        if (!string.IsNullOrEmpty(lastChatId))
+        {
+            var lastChatTime = await GetLastChatTimeAsync(lastChatId, cancellationToken);
+
+
+            if (lastChatTime != default)
+            {
+                query = query.Where(c => c.LastMessageSentAt < lastChatTime);
+            }
+        }
+
+        return query.Take(pageSize);
+    }
+
+    private async Task<DateTime?> GetLastChatTimeAsync(string lastChatId, CancellationToken cancellationToken)
+    {
+        return await _context.Chats
+            .Where(c => c.Id == lastChatId)
+            .Select(c => c.LastMessageSentAt)
+            .FirstAsync(cancellationToken);
+    }
 
     private async Task<IEnumerable<MessageResponse>> GetMessagesAsync(string chatId, string senderId, CancellationToken cancellationToken = default)
     {
@@ -162,14 +204,13 @@ public class ChatService : IChatService
 
         var messages = await _context.Messages
                                         .Where(m => m.ChatId == chatId)
-                                        .OrderBy(m => m.DateSent)
-                                        .ThenBy(m => m.TimeSent)
+                                        .OrderBy(m => m.SentAt)
                                         .Select(m => new MessageResponse
                                         {
                                             Id = m.Id,
                                             SenderId = m.SenderId,
                                             Content = m.Content,
-                                            TimeSent = m.TimeSent,
+                                            SentAt = m.SentAt,
                                             IsMine = m.SenderId == senderId,
                                             Status = m.DeliveryStatus
                                         })
@@ -226,4 +267,5 @@ public class ChatService : IChatService
 
 
 }
+
 
